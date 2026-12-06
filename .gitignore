@@ -1,0 +1,17 @@
+/.coverage
+/*.out
+
+bin/
+.gopath
+.idea/
+.tmp/
+.docker/
+.DS_Store
+.vscode
+change_log.txt
+test_log.txt
+build_log.txt
+INTENT.md
+
+# release files built by `make dist`
+dist/
