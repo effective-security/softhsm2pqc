@@ -1,0 +1,14 @@
+# The base image of the Dockerfile is not listed: it sets the oldest glibc the
+# binaries run on, so it changes on purpose and not by a weekly update.
+# SoftHSM and OpenSSL are pinned in the Dockerfile as build arguments, which
+# Dependabot does not follow.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      all:
+        patterns:
+          - "*"

@@ -1,0 +1,5 @@
+# Only what the Dockerfile copies.
+*
+!docker-entrypoint.sh
+!selftest.c
+!scripts/package.sh
