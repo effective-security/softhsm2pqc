@@ -11,7 +11,9 @@ set -euo pipefail
 
 prefix=$1
 out=$2
-name=softhsm2pqc-linux-$(dpkg --print-architecture)
+# softhsm2pqc-<version>-linux-<arch>, the version without its leading v, as
+# in the image tag, so that each release has its own file names.
+name=softhsm2pqc-${VERSION#v}-linux-$(dpkg --print-architecture)
 module=$prefix/lib/softhsm/libsofthsm2.so
 doc=$prefix/share/doc/softhsm2pqc
 

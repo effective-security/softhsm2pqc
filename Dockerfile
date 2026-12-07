@@ -156,7 +156,7 @@ RUN ["/usr/local/bin/softhsm2-util", "--init-token", "--free", "--label", "compa
 RUN ["/usr/local/bin/softhsm2pqc-selftest"]
 
 # ---------------------------------------------------------------------------
-# dist: softhsm2pqc-linux-<arch>.tar.gz and its checksum
+# dist: softhsm2pqc-<version>-linux-<arch>.tar.gz and its checksum
 # ---------------------------------------------------------------------------
 FROM scratch AS dist
 COPY --from=build /out/ /
