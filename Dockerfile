@@ -156,7 +156,7 @@ RUN ["/usr/local/bin/softhsm2-util", "--init-token", "--free", "--label", "compa
 RUN ["/usr/local/bin/softhsm2pqc-selftest"]
 
 # ---------------------------------------------------------------------------
-# dist: softhsm2pqc-linux-<arch>.tar.gz and its checksum
+# dist: softhsm2pqc-<version>-linux-<arch>.tar.gz and its checksum
 # ---------------------------------------------------------------------------
 FROM scratch AS dist
 COPY --from=build /out/ /
@@ -175,7 +175,7 @@ LABEL org.opencontainers.image.authors="Effective Security <denis@effectivesecur
       org.opencontainers.image.description="SoftHSM v2 with post-quantum algorithms (ML-DSA, ML-KEM, SLH-DSA)"
 
 RUN --mount=type=bind,from=build,source=/out,target=/out \
-    tar -xzf /out/softhsm2pqc-linux-*.tar.gz -C /usr/local
+    tar -xzf /out/softhsm2pqc-*-linux-*.tar.gz -C /usr/local
 
 # Not in /usr/local: that directory is the tarball and nothing more, so it can
 # be copied whole into another image.

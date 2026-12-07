@@ -7,7 +7,7 @@ The SoftHSM 2.6.1 that Ubuntu and Debian package has none of them.
 It is published in two forms with the same files:
 
 - the image `effectivesecurity/softhsm2pqc` on Docker Hub
-- the tarball `softhsm2pqc-linux-amd64.tar.gz` in the
+- the tarball `softhsm2pqc-<version>-linux-amd64.tar.gz` in the
   [releases](https://github.com/effective-security/softhsm2pqc/releases)
 
 ## What is in it
@@ -46,15 +46,17 @@ It differs from the SoftHSM of a distribution in these ways:
 ```yaml
 - name: Install SoftHSM with PQC
   run: |
-    url=https://github.com/effective-security/softhsm2pqc/releases/latest/download
-    curl -fsSL -O "$url/softhsm2pqc-linux-amd64.tar.gz" -O "$url/softhsm2pqc-linux-amd64.tar.gz.sha256"
-    sha256sum -c softhsm2pqc-linux-amd64.tar.gz.sha256
-    sudo tar -xzf softhsm2pqc-linux-amd64.tar.gz -C /usr/local
+    gh release download --repo effective-security/softhsm2pqc \
+        --pattern 'softhsm2pqc-*-linux-amd64.tar.gz*'
+    sha256sum -c softhsm2pqc-*-linux-amd64.tar.gz.sha256
+    sudo tar -xzf softhsm2pqc-*-linux-amd64.tar.gz -C /usr/local
     softhsm2pqc-selftest
+  env:
+    GH_TOKEN: ${{ github.token }}
 ```
 
-For a build that does not change under you, replace `latest/download` with
-`download/<version>`.
+This downloads the latest release. For a build that does not change under
+you, name its version after `gh release download`, for example `v0.1.3`.
 
 ### In a Dockerfile
 
@@ -98,7 +100,7 @@ Unpack anywhere and name the module and the configuration yourself:
 
 ```sh
 mkdir -p ~/softhsm2pqc/tokens
-tar -xzf softhsm2pqc-linux-amd64.tar.gz -C ~/softhsm2pqc
+tar -xzf softhsm2pqc-<version>-linux-amd64.tar.gz -C ~/softhsm2pqc
 echo "directories.tokendir = $HOME/softhsm2pqc/tokens" > ~/softhsm2pqc/softhsm2.conf
 export SOFTHSM2_CONF=~/softhsm2pqc/softhsm2.conf
 ~/softhsm2pqc/bin/softhsm2-util --module ~/softhsm2pqc/lib/softhsm/libsofthsm2.so --show-slots
@@ -120,7 +122,7 @@ The host needs Docker with buildx, and make.
 ```sh
 make all          # everything CI runs
 make check        # the upstream SoftHSM test suite, on this build
-make dist         # dist/softhsm2pqc-linux-amd64.tar.gz and its checksum
+make dist         # dist/softhsm2pqc-<version>-linux-amd64.tar.gz and its checksum
 make compat       # the self-test on each distribution of COMPAT_BASES
 make docker       # the image
 make test-image   # the entrypoint and the self-test in the image

@@ -71,7 +71,7 @@ jobs:
       - name: Upload the build
         uses: actions/upload-artifact@v7
         with:
-          name: softhsm2pqc-linux-amd64
+          name: softhsm2pqc-${{ env.VERSION }}-linux-amd64
           path: dist/
           if-no-files-found: error
 
@@ -122,6 +122,6 @@ jobs:
             echo "Image: \`${IMAGE}:${VERSION#v}\`"
           } > notes.md
           gh release create "${VERSION}" \
-            dist/softhsm2pqc-linux-amd64.tar.gz \
-            dist/softhsm2pqc-linux-amd64.tar.gz.sha256 \
+            "dist/softhsm2pqc-${VERSION#v}-linux-amd64.tar.gz" \
+            "dist/softhsm2pqc-${VERSION#v}-linux-amd64.tar.gz.sha256" \
             --target "${GITHUB_SHA}" --title "${VERSION}" --notes-file notes.md
