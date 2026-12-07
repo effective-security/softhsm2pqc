@@ -175,7 +175,7 @@ LABEL org.opencontainers.image.authors="Effective Security <denis@effectivesecur
       org.opencontainers.image.description="SoftHSM v2 with post-quantum algorithms (ML-DSA, ML-KEM, SLH-DSA)"
 
 RUN --mount=type=bind,from=build,source=/out,target=/out \
-    tar -xzf /out/softhsm2pqc-linux-*.tar.gz -C /usr/local
+    tar -xzf /out/softhsm2pqc-*-linux-*.tar.gz -C /usr/local
 
 # Not in /usr/local: that directory is the tarball and nothing more, so it can
 # be copied whole into another image.
